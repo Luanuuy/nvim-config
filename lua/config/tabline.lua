@@ -91,18 +91,24 @@ _G.UserBufferTabline = M
 vim.opt.showtabline = 2
 vim.opt.tabline = "%!v:lua.UserBufferTabline.render()"
 
+local group = vim.api.nvim_create_augroup("UserBufferTabline", { clear = true })
+local function redraw()
+    vim.schedule(function()
+        vim.cmd.redrawtabline()
+    end)
+end
+
 vim.api.nvim_create_autocmd({
     "BufAdd",
     "BufEnter",
     "BufDelete",
     "BufFilePost",
-    "BufModifiedSet",
     "VimResized",
-}, {
-    group = vim.api.nvim_create_augroup("UserBufferTabline", { clear = true }),
-    callback = function()
-        vim.schedule(function()
-            vim.cmd.redrawtabline()
-        end)
-    end,
+}, { group = group, callback = redraw })
+
+vim.api.nvim_create_autocmd("OptionSet", {
+    group = group,
+    pattern = "modified",
+    callback = redraw,
 })
+

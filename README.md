@@ -5,8 +5,8 @@
 主要使用环境为 Windows 11、Windows Terminal 和 PowerShell 7；同时提供 Linux 安装指引。Linux 的字体、剪贴板和外部工具需按发行版及桌面会话准备，不代表所有发行版均已完成运行验证。
 
 - 日常功能与快捷键：见本文下方。
-- 首次部署、依赖安装及验收：见[安装与环境维护指南](EXTERNAL_DEPENDENCIES.md#deployment)。
-- 备份、迁移、更新与故障回退：见[维护流程](EXTERNAL_DEPENDENCIES.md#maintenance)。
+- 首次部署、依赖安装及验收：Windows 见 [Windows 安装与环境维护指南](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#deployment)，Linux 见 [Linux 安装与环境维护指南](docs/EXTERNAL_DEPENDENCIES_LINUX.md#deployment)。
+- 备份、迁移、更新与故障回退：Windows 见 [Windows 维护流程](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#maintenance)，Linux 见 [Linux 维护流程](docs/EXTERNAL_DEPENDENCIES_LINUX.md#maintenance)。
 
 ## 主要功能
 
@@ -37,15 +37,15 @@
 
 只需安装所用功能对应的工具。当前仅配置 Lua、JSON / JSONC、YAML、Python 的 LSP；JavaScript / TypeScript 等语言的解析器不提供 LSP 功能。blink.cmp 使用纯 Lua 模糊匹配，无须为补全安装 Rust。
 
-插件会由 `vim.pack.add()` 安装，首次安装需要确认。外部程序和解析器没有自动安装逻辑；安装命令、PATH 设置和检查方式统一见[详细依赖清单](EXTERNAL_DEPENDENCIES.md#dependencies)。
+插件会由 `vim.pack.add()` 安装，首次安装需要确认。外部程序和解析器没有自动安装逻辑；安装命令、PATH 设置和检查方式见 [Windows 依赖清单](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#dependencies) 或 [Linux 依赖清单](docs/EXTERNAL_DEPENDENCIES_LINUX.md#dependencies)。
 
 ## 开始使用
 
-1. 按[首次部署流程](EXTERNAL_DEPENDENCIES.md#deployment)准备环境并放置配置。
+1. 按对应平台的首次部署流程准备环境并放置配置：[Windows](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#deployment) / [Linux](docs/EXTERNAL_DEPENDENCIES_LINUX.md#deployment)。
 2. 完成插件和所需解析器安装、字体选择后，重新启动 `nvim`。
 3. 打开项目文件，使用 `<Space>` 查看 which-key 菜单；搜索用 `<Space>ff` / `<Space>fg`，格式化用 `<Space>cf`。
 
-Lua、JSON / JSONC、YAML 保存时会自动格式化；其他已配置语言按下方策略手动格式化。工具缺失时，请参阅[检查与排错](EXTERNAL_DEPENDENCIES.md#verification)。
+Lua、JSON / JSONC、YAML 保存时会自动格式化；其他已配置语言按下方策略手动格式化。工具缺失时，请分别参阅 [Windows 检查与排错](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#verification) 或 [Linux 检查与排错](docs/EXTERNAL_DEPENDENCIES_LINUX.md#verification)。
 
 ## 配置结构
 
@@ -56,10 +56,12 @@ nvim/
 │   ├── config/               # 基础选项、快捷键、诊断、插件列表与标签栏
 │   └── plugins/              # 各插件配置、LSP 与格式化策略
 ├── nvim-pack-lock.json       # 插件修订锁文件
+├── docs/
+│   ├── EXTERNAL_DEPENDENCIES_WINDOWS.md  # Windows 安装与环境维护
+│   └── EXTERNAL_DEPENDENCIES_LINUX.md    # Linux 安装与环境维护
 ├── stylua.toml               # 本仓库 Lua 格式规则
 ├── .prettierrc.json          # 本仓库 Prettier 规则
-├── README.md                 # 功能与日常使用
-└── EXTERNAL_DEPENDENCIES.md   # 安装、验收、备份、恢复和更新
+└── README.md                 # 功能与日常使用
 ```
 
 ## 常用快捷键
@@ -118,14 +120,16 @@ Leader 键为 `<Space>`。
 
 ## 环境维护
 
-安装与维护命令集中在 [EXTERNAL_DEPENDENCIES.md](EXTERNAL_DEPENDENCIES.md)，避免两份文档的步骤不一致：
+安装与维护指南按平台拆分，统一存放在 `docs/` 目录；两平台共用的配置约定保持一致，命令分别适用于 PowerShell 和 Bash。
 
-- [Windows / Linux 首次部署](EXTERNAL_DEPENDENCIES.md#deployment)
-- [外部组件安装](EXTERNAL_DEPENDENCIES.md#dependencies)
-- [环境检查与排错](EXTERNAL_DEPENDENCIES.md#verification)
-- [配置与环境备份](EXTERNAL_DEPENDENCIES.md#backup)
-- [迁移与恢复](EXTERNAL_DEPENDENCIES.md#restore)
-- [配置、插件与外部工具更新](EXTERNAL_DEPENDENCIES.md#update)
-- [更新故障回退](EXTERNAL_DEPENDENCIES.md#rollback)
+| 主题                 | Windows                                                                          | Linux                                                                        |
+| -------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| 首次部署             | [Windows 首次部署](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#deployment)             | [Linux 首次部署](docs/EXTERNAL_DEPENDENCIES_LINUX.md#deployment)             |
+| 外部组件安装         | [Windows 组件安装](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#dependencies)           | [Linux 组件安装](docs/EXTERNAL_DEPENDENCIES_LINUX.md#dependencies)           |
+| 环境检查与排错       | [Windows 检查与排错](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#verification)         | [Linux 检查与排错](docs/EXTERNAL_DEPENDENCIES_LINUX.md#verification)         |
+| 配置与环境备份       | [Windows 配置与环境备份](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#backup)           | [Linux 配置与环境备份](docs/EXTERNAL_DEPENDENCIES_LINUX.md#backup)           |
+| 迁移与恢复           | [Windows 迁移与恢复](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#restore)              | [Linux 迁移与恢复](docs/EXTERNAL_DEPENDENCIES_LINUX.md#restore)              |
+| 配置、插件与工具更新 | [Windows 配置、插件与外部工具更新](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#update) | [Linux 配置、插件与外部工具更新](docs/EXTERNAL_DEPENDENCIES_LINUX.md#update) |
+| 更新故障回退         | [Windows 更新故障回退](docs/EXTERNAL_DEPENDENCIES_WINDOWS.md#rollback)           | [Linux 更新故障回退](docs/EXTERNAL_DEPENDENCIES_LINUX.md#rollback)           |
 
 配置与 `nvim-pack-lock.json` 应一起保留；锁文件不包含外部工具、字体或已编译解析器。
